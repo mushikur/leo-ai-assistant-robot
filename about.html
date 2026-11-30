@@ -5,37 +5,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>About the Creator | Samir – Leo AI Assistant Robot</title>
+  <title>Mushikur Rahman Samir | Creator of Leo AI Assistant Robot</title>
 
-  <meta name="description" content="Meet Samir, the independent developer and creator of Leo AI Assistant Robot, a custom AI-powered desktop companion robot built in Bangladesh.">
+  <meta name="description" content="Meet Mushikur Rahman Samir, an independent developer from Bangladesh and creator of Leo AI Assistant Robot. Explore his robotics, AI and software development projects.">
 
-  <meta name="author" content="Samir">
+  <meta name="author" content="Mushikur Rahman Samir">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical" href="https://mushikur.github.io/leo-ai-assistant-robot/about.html">
 
+  <meta name="theme-color" content="#080d18">
+
+  <!-- Open Graph -->
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Samir – Creator of Leo AI Assistant Robot">
+  <meta property="og:title" content="Mushikur Rahman Samir | Creator of Leo AI Robot">
   <meta property="og:description" content="Discover the creator behind Leo AI Assistant Robot.">
   <meta property="og:url" content="https://mushikur.github.io/leo-ai-assistant-robot/about.html">
   <meta property="og:image" content="https://mushikur.github.io/leo-ai-assistant-robot/samir-profile.jpg">
+  <meta property="profile:first_name" content="Mushikur">
+  <meta property="profile:last_name" content="Samir">
 
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Samir – Creator of Leo AI Robot">
+  <meta name="twitter:title" content="Mushikur Rahman Samir | Creator of Leo AI Robot">
   <meta name="twitter:description" content="Meet the creator of Leo AI Assistant Robot.">
   <meta name="twitter:image" content="https://mushikur.github.io/leo-ai-assistant-robot/samir-profile.jpg">
 
+  <!-- Structured Data: ProfilePage + Person -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    "name": "Samir - Creator of Leo AI Assistant Robot",
+    "name": "Mushikur Rahman Samir - Creator of Leo AI Assistant Robot",
     "url": "https://mushikur.github.io/leo-ai-assistant-robot/about.html",
     "mainEntity": {
       "@type": "Person",
-      "name": "Samir",
+      "@id": "https://mushikur.github.io/leo-ai-assistant-robot/about.html#creator",
+      "name": "Mushikur Rahman Samir",
+      "givenName": "Mushikur",
+      "additionalName": "Rahman",
+      "familyName": "Samir",
       "jobTitle": "Independent Developer",
-      "description": "Developer and creator of Leo AI Assistant Robot, a custom AI-powered desktop companion robot built in Bangladesh.",
+      "description": "Mushikur Rahman Samir is an independent developer from Bangladesh and the creator of Leo AI Assistant Robot, a custom AI-powered desktop companion robot.",
       "image": "https://mushikur.github.io/leo-ai-assistant-robot/samir-profile.jpg",
       "url": "https://mushikur.github.io/leo-ai-assistant-robot/about.html",
       "nationality": {
@@ -43,14 +54,18 @@
         "name": "Bangladesh"
       },
       "sameAs": [
-        "https://github.com/mushikur"
+        "https://github.com/mushikur",
+        "https://www.linkedin.com/in/md-mushikur-rahman-samir-838008436/"
       ],
       "knowsAbout": [
         "Artificial Intelligence",
         "Robotics",
         "Embedded Systems",
         "ESP32",
-        "Software Development"
+        "Internet of Things",
+        "Software Development",
+        "Web Development",
+        "Mobile Application Development"
       ]
     }
   }
@@ -63,60 +78,87 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --bg: #080d18;
+      --surface: #101a2b;
+      --border: #243750;
+      --text: #edf3ff;
+      --muted: #aab9ce;
+      --blue: #64caff;
+      --accent: #1688d4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #080d18;
-      color: #edf3ff;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.7;
     }
 
     a {
-      color: #64caff;
+      color: var(--blue);
       text-decoration: none;
     }
 
+    a:hover {
+      color: white;
+    }
+
     .container {
-      width: min(1050px, 90%);
+      width: min(1080px, 90%);
       margin: auto;
     }
 
     header {
-      padding: 24px 0;
-      border-bottom: 1px solid #1c2b42;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 13, 24, 0.95);
     }
 
     nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 15px;
+      gap: 20px;
     }
 
     .logo {
-      font-size: 21px;
-      font-weight: bold;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 2px;
       color: white;
     }
 
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
     .hero {
+      min-height: 570px;
       padding: 85px 0;
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 330px 1fr;
       align-items: center;
-      gap: 55px;
+      gap: 65px;
     }
 
     .profile-image {
       width: 100%;
       aspect-ratio: 1;
       object-fit: cover;
-      border-radius: 25px;
-      border: 2px solid #28547c;
-      background: #14243a;
+      border-radius: 26px;
+      border: 2px solid #315b80;
+      background: var(--surface);
+      box-shadow: 0 20px 65px rgba(0, 120, 220, 0.12);
     }
 
     .eyebrow {
-      color: #64caff;
+      color: var(--blue);
       text-transform: uppercase;
       letter-spacing: 3px;
       font-size: 12px;
@@ -124,18 +166,24 @@
     }
 
     h1 {
-      font-size: clamp(38px, 6vw, 58px);
+      font-size: clamp(37px, 5vw, 58px);
       line-height: 1.15;
-      margin: 15px 0;
+      margin: 17px 0;
+      letter-spacing: -1.5px;
     }
 
     h2 {
-      font-size: 28px;
+      font-size: 29px;
       margin-bottom: 18px;
     }
 
+    h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
     .description {
-      color: #aab9ce;
+      color: var(--muted);
       font-size: 17px;
       max-width: 650px;
     }
@@ -143,71 +191,130 @@
     .buttons {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 13px;
       margin-top: 28px;
     }
 
     .btn {
-      padding: 12px 20px;
+      display: inline-block;
+      padding: 12px 21px;
       border: 1px solid #315b80;
       border-radius: 9px;
+      font-size: 14px;
       font-weight: bold;
+      transition: 0.25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
     }
 
     .primary {
-      background: #1688d4;
+      background: var(--accent);
       color: white;
-      border-color: #1688d4;
+      border-color: var(--accent);
     }
 
     section {
-      padding: 55px 0;
-      border-top: 1px solid #1c2b42;
+      padding: 65px 0;
+      border-top: 1px solid var(--border);
     }
 
     .content {
-      max-width: 800px;
-      color: #b6c4d8;
+      max-width: 850px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .content p + p {
+      margin-top: 15px;
     }
 
     .project-card {
+      padding: 28px;
       margin-top: 25px;
-      padding: 25px;
-      border: 1px solid #263b57;
-      background: #101a2b;
-      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 17px;
     }
 
-    .project-card img {
+    .project-image {
+      display: block;
       width: 100%;
-      max-width: 430px;
-      border-radius: 12px;
-      margin: 18px 0;
+      max-width: 500px;
+      margin: 20px 0;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .tag {
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: #c4d7ed;
+      background: #101a2b;
+      font-size: 13px;
     }
 
     .social-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      margin-top: 15px;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .social-card {
+      min-width: 150px;
+      padding: 17px 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .social-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
     }
 
     footer {
       padding: 30px 0;
       text-align: center;
       color: #8192aa;
-      border-top: 1px solid #1c2b42;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
     }
 
-    @media(max-width: 700px) {
+    @media (max-width: 750px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 50px 0;
-        gap: 30px;
+        gap: 35px;
+        padding: 55px 0;
       }
 
       .profile-image {
-        max-width: 260px;
+        max-width: 270px;
+      }
+
+      h1 {
+        font-size: 39px;
+      }
+
+      section {
+        padding: 48px 0;
+      }
+
+      nav {
+        align-items: flex-start;
       }
     }
   </style>
@@ -219,7 +326,7 @@
   <div class="container">
     <nav>
       <a class="logo" href="./index.html">SAMIR.</a>
-      <a href="./index.html">← Back to Leo AI Robot</a>
+      <a class="nav-link" href="./index.html">← Back to Leo AI Robot</a>
     </nav>
   </div>
 </header>
@@ -227,103 +334,200 @@
 <main>
 
   <div class="container">
-    <div class="hero">
 
-      <!-- Replace samir-profile.jpg with your own photo -->
-      <img
-        class="profile-image"
-        src="./samir-profile.jpg"
-        alt="Samir, creator of Leo AI Assistant Robot"
-      >
+    <!-- Creator Hero -->
+    <section class="hero" style="border: none;">
+
+      <div>
+        <img
+          class="profile-image"
+          src="./samir-profile.jpg"
+          alt="Mushikur Rahman Samir, independent developer and creator of Leo AI Assistant Robot"
+          width="600"
+          height="600"
+        >
+      </div>
 
       <div>
         <p class="eyebrow">Independent Developer · Bangladesh</p>
 
-        <h1>Hello, I'm Samir.</h1>
+        <h1>Hello, I'm Mushikur Rahman Samir.</h1>
 
         <p class="description">
           I'm an independent developer interested in artificial
           intelligence, robotics, embedded systems and software
-          development. I enjoy turning ideas into real-world projects.
+          development. I enjoy turning ideas into real-world
+          technology projects.
         </p>
 
         <div class="buttons">
-          <a class="btn primary" href="./index.html">Explore Leo AI</a>
-          <a class="btn" href="https://github.com/mushikur"
-             target="_blank" rel="noopener noreferrer">My GitHub</a>
+          <a class="btn primary" href="./index.html">
+            Explore Leo AI Robot
+          </a>
+
+          <a
+            class="btn"
+            href="https://github.com/mushikur"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Profile
+          </a>
         </div>
       </div>
 
-    </div>
+    </section>
 
-    <section>
+    <!-- About -->
+    <section id="about">
+      <p class="eyebrow">My Story</p>
       <h2>About Me</h2>
+
       <div class="content">
         <p>
-          I'm a developer from Bangladesh who enjoys learning,
-          experimenting and building technology projects.
-          My interests include AI-powered applications, robotics,
-          microcontrollers, electronics and modern software.
+          I'm Mushikur Rahman Samir, an independent developer
+          from Bangladesh who enjoys learning, experimenting
+          and building technology projects.
         </p>
-        <p style="margin-top:15px">
-          I believe in learning by building. Every project is an
-          opportunity to explore new ideas and improve my skills.
+
+        <p>
+          My interests include AI-powered applications,
+          robotics, microcontrollers, electronics, IoT and
+          modern software development.
+        </p>
+
+        <p>
+          I believe in learning by building. Every project
+          gives me an opportunity to explore new ideas,
+          solve practical problems and improve my skills.
         </p>
       </div>
     </section>
 
-    <section>
-      <h2>My Featured Project</h2>
+    <!-- Featured Project -->
+    <section id="projects">
+      <p class="eyebrow">Featured Creation</p>
+      <h2>Leo AI Assistant Robot</h2>
 
       <div class="project-card">
-        <p class="eyebrow">Designed & Built by Samir</p>
-        <h2 style="margin-top:10px">Leo AI Assistant Robot</h2>
+
+        <p class="eyebrow">Designed and Built by Samir</p>
+
+        <h3>Meet Leo</h3>
 
         <img
+          class="project-image"
           src="./leo-ai-robot.jpeg"
-          alt="Leo AI Assistant Robot built by Samir"
+          alt="Leo AI Assistant Robot, an ESP32-S3 based AI desktop companion created by Mushikur Rahman Samir"
+          loading="lazy"
+          width="900"
+          height="600"
         >
 
-        <p class="content">
-          Leo is a custom AI-powered desktop companion robot
-          featuring voice interaction, expressive animated faces,
-          Wi-Fi connectivity and an ESP32-S3-based hardware platform.
-        </p>
+        <div class="content">
+          <p>
+            Leo is a custom AI-powered desktop companion robot
+            created by Mushikur Rahman Samir.
+          </p>
+
+          <p>
+            It features voice interaction, expressive animated
+            faces, Wi-Fi connectivity and an ESP32-S3-based
+            hardware platform.
+          </p>
+        </div>
 
         <div class="buttons">
-          <a class="btn primary" href="./index.html">View Project</a>
-          <a class="btn"
-             href="https://github.com/mushikur/leo-ai-assistant-robot"
-             target="_blank" rel="noopener noreferrer">Source Code</a>
+          <a class="btn primary" href="./index.html">
+            View Leo Project
+          </a>
+
+          <a
+            class="btn"
+            href="https://github.com/mushikur/leo-ai-assistant-robot"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Source Code
+          </a>
         </div>
+
       </div>
     </section>
 
-    <section>
+    <!-- Interests -->
+    <section id="interests">
+      <p class="eyebrow">What I Explore</p>
       <h2>Technology Interests</h2>
+
       <div class="content">
         <p>
-          Artificial Intelligence · Robotics · ESP32 · Embedded Systems
-          · Web Development · App Development · Electronics · IoT
+          I enjoy exploring different areas of technology
+          and building practical projects.
         </p>
+      </div>
+
+      <div class="tags">
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">Robotics</span>
+        <span class="tag">ESP32</span>
+        <span class="tag">Embedded Systems</span>
+        <span class="tag">Internet of Things</span>
+        <span class="tag">Web Development</span>
+        <span class="tag">App Development</span>
+        <span class="tag">Electronics</span>
       </div>
     </section>
 
-    <section>
+    <!-- Social Profiles -->
+    <section id="connect">
+      <p class="eyebrow">Connect With Me</p>
       <h2>Find Me Online</h2>
+
+      <div class="content">
+        <p>
+          Explore my work, projects and professional profile
+          through the following public platforms.
+        </p>
+      </div>
+
       <div class="social-links">
-        <a href="https://github.com/mushikur"
-           target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <a
+          class="social-card"
+          href="https://github.com/mushikur"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+
+        <a
+          class="social-card"
+          href="https://www.linkedin.com/in/md-mushikur-rahman-samir-838008436/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn ↗
+        </a>
+
       </div>
     </section>
 
   </div>
+
 </main>
 
 <footer>
   <div class="container">
-    <p>© <span id="year"></span> Samir. Built with curiosity in Bangladesh.</p>
-    <p><a href="./index.html">Leo AI Assistant Robot</a></p>
+    <p>
+      © <span id="year"></span> Mushikur Rahman Samir.
+      Built with curiosity in Bangladesh.
+    </p>
+
+    <p style="margin-top: 8px;">
+      <a href="./index.html">Leo AI Assistant Robot</a>
+    </p>
   </div>
 </footer>
 
