@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LEO AI Assistant Robot | Built by Samir</title>
+
+  <meta name="description" content="Meet LEO, an AI-powered desktop companion robot designed and built by Samir in Bangladesh. Powered by ESP32-S3 and Google Gemini AI.">
+
+  <meta name="keywords" content="LEO AI Robot, AI Assistant Robot, ESP32-S3 Robot, Desktop Companion Robot, Bangladesh Robotics, Samir">
+
+  <meta name="author" content="Md. Mushikur Rahman Samir">
+  <meta name="theme-color" content="#080d18">
+
+  <meta property="og:title" content="LEO AI Assistant Robot">
+  <meta property="og:description" content="More Expressions. More Personality. An AI desktop companion built in Bangladesh.">
+  <meta property="og:image" content="leo-front.jpeg">
+  <meta property="og:type" content="website">
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #101a2b;
+      --surface2: #142239;
+      --text: #f2f7ff;
+      --muted: #9aabc2;
+      --blue: #48c6ff;
+      --cyan: #75e5ff;
+      --border: rgba(148, 190, 230, .14);
+      --max: 1160px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: auto;
+    }
+
+    .glow {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: rgba(40, 153, 255, .12);
+      filter: blur(100px);
+      pointer-events: none;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 13, 24, .88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--cyan);
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero .glow {
+      top: 100px;
+      right: 5%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      padding-top: 75px;
+      padding-bottom: 85px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #49e8b0;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #49e8b0;
+    }
+
+    h1 {
+      font-size: clamp(52px, 8vw, 94px);
+      line-height: 1.02;
+      letter-spacing: -4px;
+      font-weight: 900;
+    }
+
+    h1 span {
+      color: var(--cyan);
+      text-shadow: 0 0 35px rgba(72, 198, 255, .25);
+    }
+
+    .hero h2 {
+      font-size: clamp(19px, 2.5vw, 25px);
+      margin-top: 22px;
+      font-weight: 500;
+      color: #d9eaff;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 22px 0 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 13px 23px;
+      border-radius: 10px;
+      font-weight: 750;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      color: #04111d;
+      background: linear-gradient(110deg, #53caff, #9aeeff);
+      box-shadow: 0 8px 30px rgba(72, 198, 255, .17);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      position: relative;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .hero-image img {
+      width: 100%;
+      max-height: 490px;
+      object-fit: contain;
+      border-radius: 22px;
+      filter: drop-shadow(0 25px 55px rgba(42, 166, 255, .2));
+    }
+
+    .image-glow {
+      position: absolute;
+      inset: 20%;
+      background: rgba(41, 168, 255, .13);
+      filter: blur(75px);
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-13px); }
+    }
+
+    /* Sections */
+
+    section {
+      padding: 95px 0;
+      border-top: 1px solid rgba(148, 190, 230, .07);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 5vw, 46px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* About */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .about-content h3 {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .highlight {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Features */
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      background: linear-gradient(145deg, var(--surface), #0c1422);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 25px;
+      transition: .3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: rgba(72, 198, 255, .5);
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      font-size: 18px;
+      margin-bottom: 9px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      border-radius: 17px;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .gallery-caption {
+      padding: 19px 21px;
+    }
+
+    .gallery-caption h3 {
+      font-size: 18px;
+    }
+
+    .gallery-caption p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Specifications */
+
+    .specs-wrap {
+      max-width: 850px;
+      margin: auto;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 17px 23px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-row:last-child {
+      border: 0;
+    }
+
+    .spec-row span:first-child {
+      color: var(--muted);
+    }
+
+    .spec-row span:last-child {
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* How it works */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 25px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(72, 198, 255, .13);
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    /* Creator */
+
+    .creator {
+      text-align: center;
+      background:
+        radial-gradient(ellipse at center, rgba(40, 150, 255, .11), transparent 65%);
+    }
+
+    .creator-card {
+      max-width: 680px;
+      margin: auto;
+      padding: 45px 25px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: rgba(16, 26, 43, .8);
+    }
+
+    .creator-mark {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #52caff, #142d4a);
+      color: #06111d;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .creator-card h3 {
+      font-size: 25px;
+    }
+
+    .creator-card p {
+      color: var(--muted);
+      margin: 8px 0 22px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 0;
+      text-align: center;
+    }
+
+    footer .logo {
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Reveal animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 850px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-image {
+        max-width: 580px;
+        margin: auto;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-content {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        min-height: 65px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: #0c1524;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero-grid {
+        padding-top: 55px;
+        gap: 30px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .features-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card img {
+        height: 270px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .spec-row {
+        padding: 14px;
+        font-size: 13px;
+      }
+
+      .buttons .btn {
+        flex: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">LEO<span>.</span></a>
+
+        <button class="menu-btn" id="menuBtn"
+          aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#specifications">Specifications</a>
+          <a href="#creator">Creator</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="glow"></div>
+
+      <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            PERSONAL AI COMPANION
+          </div>
+
+          <h1>MEET<br><span>LEO.</span></h1>
+
+          <h2>More Expressions. More Personality.</h2>
+
+          <p>
+            A custom-built AI desktop companion robot combining
+            expressive animations, voice interaction, embedded
+            technology and intelligent assistance.
+            Designed and built in Bangladesh.
+          </p>
+
+          <div class="buttons">
+            <a href="#about" class="btn btn-primary">Discover Leo ↗</a>
+
+            <a href="https://github.com/mushikur/leo-ai-assistant-robot"
+              target="_blank" rel="noopener noreferrer"
+              class="btn btn-secondary">View on GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="image-glow"></div>
+          <img src="leo-front.jpeg"
+            alt="Leo AI Assistant Robot front view">
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+
+        <div class="about-image reveal">
+          <img src="leo-ai-robot.jpeg"
+            alt="Leo AI desktop companion robot">
+        </div>
+
+        <div class="about-content reveal">
+          <div class="eyebrow">ABOUT THE PROJECT</div>
+
+          <h3>A little robot with a lot of personality.</h3>
+
+          <p>
+            Leo is an AI-powered desktop companion designed
+            to make everyday interaction with technology
+            more expressive and engaging.
+          </p>
+
+          <p>
+            Built around the <span class="highlight">ESP32-S3</span>,
+            Leo combines a 2.8-inch display, digital microphone,
+            speaker, physical interaction button and Wi-Fi
+            connectivity.
+          </p>
+
+          <p>
+            With Google Gemini AI, Leo can answer questions
+            through voice interaction while displaying animated
+            facial expressions.
+          </p>
+
+          <p>
+            The project also includes useful everyday tools,
+            a focus timer, weather information and an interactive
+            mini-game.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">WHAT LEO CAN DO</div>
+          <h2>Built to interact. Designed to express.</h2>
+          <p>
+            A collection of AI, entertainment and everyday
+            features in one compact desktop robot.
+          </p>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature reveal">
+            <div class="feature-icon">🎙️</div>
+            <h3>AI Voice Interaction</h3>
+            <p>Ask questions using the physical button and hear AI-generated spoken responses.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">🤖</div>
+            <h3>16 Expressions</h3>
+            <p>Animated facial expressions give Leo a recognizable personality.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">🔊</div>
+            <h3>Animated Speech</h3>
+            <p>Mouth animations and sound-wave effects accompany voice responses.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">⏱️</div>
+            <h3>Focus Timer</h3>
+            <p>Set focus sessions from 5 seconds up to 6 hours.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">🌤️</div>
+            <h3>Weather Information</h3>
+            <p>Weather information for Dhaka, Bangladesh.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">🕒</div>
+            <h3>Clock & Date</h3>
+            <p>Time and date with Bangladesh time zone (UTC+6).</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">🎮</div>
+            <h3>Leo Run</h3>
+            <p>An interactive mini-game with jumping, collectible stars and saved high scores.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">📶</div>
+            <h3>Wi-Fi Setup Portal</h3>
+            <p>Configure a 2.4 GHz Wi-Fi network through a browser-based setup page.</p>
+          </article>
+
+          <article class="feature reveal">
+            <div class="feature-icon">🌙</div>
+            <h3>Automatic Sleep</h3>
+            <p>Enters sleep mode after two minutes of inactivity.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">PROJECT GALLERY</div>
+          <h2>Meet Leo from every angle.</h2>
+          <p>
+            A look at the physical robot and its expressive
+            animated interface.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+
+          <article class="gallery-card reveal">
+            <img src="leo-front.jpeg"
+              alt="Leo robot front view" loading="lazy">
+            <div class="gallery-caption">
+              <h3>Front View</h3>
+              <p>Meet the face of Leo.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal">
+            <img src="leo-ai-robot.jpeg"
+              alt="Leo complete robot" loading="lazy">
+            <div class="gallery-caption">
+              <h3>Robot Design</h3>
+              <p>The custom desktop companion.</p>
+            </div>
+          </article>
+
+          <article class="gallery-card reveal">
+            <img src="leo-expressions.jpeg"
+              alt="Leo animated expressions" loading="lazy">
+            <div class="gallery-caption">
+              <h3>Expressions</h3>
+              <p>A personality expressed through animation.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="specifications">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">TECHNICAL DETAILS</div>
+          <h2>Inside Leo.</h2>
+          <p>Hardware and platform specifications of Version 1.0.</p>
+        </div>
+
+        <div class="specs-wrap reveal">
+
+          <div class="spec-row">
+            <span>Main Controller</span>
+            <span>ESP32-S3</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Display</span>
+            <span>2.8-inch TFT</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Resolution</span>
+            <span>320 × 240</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Microphone</span>
+            <span>Digital MEMS</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Audio Output</span>
+            <span>Digital Amplifier + Speaker</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Input</span>
+            <span>Physical Push Button</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Connectivity</span>
+            <span>2.4 GHz Wi-Fi</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Power</span>
+            <span>5V USB</span>
+          </div>
+
+          <div class="spec-row">
+            <span>AI Service</span>
+            <span>Google Gemini</span>
+          </div>
+
+          <div class="spec-row">
+            <span>Time Zone</span>
+            <span>Bangladesh (UTC+6)</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="interaction">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">SIMPLE INTERACTION</div>
+          <h2>Talk to Leo in seconds.</h2>
+          <p>A simple physical interaction connects you to AI assistance.</p>
+        </div>
+
+        <div class="steps">
+
+          <div class="step reveal">
+            <div class="step-number">01</div>
+            <h3>Press</h3>
+            <p>Press and hold Leo's physical button.</p>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-number">02</div>
+            <h3>Speak</h3>
+            <p>Ask your question for up to 6 seconds.</p>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-number">03</div>
+            <h3>Release</h3>
+            <p>Release the button to submit your question.</p>
+          </div>
+
+          <div class="step reveal">
+            <div class="step-number">04</div>
+            <h3>Listen</h3>
+            <p>Leo processes your question and speaks the response.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="creator" class="creator">
+      <div class="container">
+
+        <div class="section-heading reveal">
+          <div class="eyebrow">THE CREATOR</div>
+          <h2>Built with curiosity.</h2>
+          <p>
+            A personal robotics and AI project from Bangladesh.
+          </p>
+        </div>
+
+        <div class="creator-card reveal">
+
+          <div class="creator-mark">MS</div>
+
+          <h3>Md. Mushikur Rahman Samir</h3>
+
+          <p>
+            Creator & Developer of LEO AI Assistant Robot<br>
+            Bangladesh
+          </p>
+
+          <div class="buttons" style="justify-content:center">
+            <a class="btn btn-primary"
+              href="https://github.com/mushikur"
+              target="_blank" rel="noopener noreferrer">
+              GitHub Profile ↗
+            </a>
+
+            <a class="btn btn-secondary"
+              href="https://github.com/mushikur/leo-ai-assistant-robot"
+              target="_blank" rel="noopener noreferrer">
+              Project Repository ↗
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="#home" class="logo">LEO.</a>
+
+      <p>More Expressions. More Personality.</p>
+      <p>Designed & Built by Md. Mushikur Rahman Samir · Bangladesh</p>
+      <p>© <span id="year"></span> LEO AI Assistant Robot. Version 1.0.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Reveal animations
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // Current year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
