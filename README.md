@@ -2,7 +2,7 @@
 
 ### More Expressions. More Personality.
 
-![Leo AI Assistant Robot](image.png)
+![Leo AI Assistant Robot](leo-front.jpeg)
 
 **LEO** is a custom-built AI desktop companion robot designed and developed by **Md. Mushikur Rahman Samir** in Bangladesh.
 
@@ -83,7 +83,16 @@ Questions are sent over the internet to Google Gemini AI for processing. Accordi
 
 ## Project Gallery
 
-More project photos and demonstrations will be added here.
+## Project Gallery
+
+### Leo — Front View
+![Leo Front View](leo-front.jpeg)
+
+### Leo — Full Robot
+![Leo AI Robot](leo-ai-robot.jpeg)
+
+### Leo — AI Expressions
+![Leo Expressions](leo-expressions.jpeg)
 
 ## Creator
 
